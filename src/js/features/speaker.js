@@ -28,7 +28,7 @@ export function createSpeaker({ bus, voicesProvider, settingsProvider } = {}) {
           .trim()
           .toLowerCase();
       let partial = voices.find((v) =>
-        norm(v.name).includes(norm(desiredName)),
+        norm(v.name).includes(norm(desiredName))
       );
       if (partial) return partial;
     }
@@ -36,13 +36,13 @@ export function createSpeaker({ bus, voicesProvider, settingsProvider } = {}) {
     if (desiredLang) {
       const langFull = desiredLang;
       let byFull = voices.find(
-        (v) => (v.lang || "").toLowerCase() === langFull,
+        (v) => (v.lang || "").toLowerCase() === langFull
       );
       if (byFull) return byFull;
       const base = langFull.split(/[-_]/)[0];
       if (base) {
         let byBase = voices.find((v) =>
-          (v.lang || "").toLowerCase().startsWith(base),
+          (v.lang || "").toLowerCase().startsWith(base)
         );
         if (byBase) return byBase;
       }
@@ -51,7 +51,7 @@ export function createSpeaker({ bus, voicesProvider, settingsProvider } = {}) {
     const navigatorBase = (navigator.language || "").split(/[-_]/)[0];
     if (navigatorBase) {
       const navMatch = voices.find((v) =>
-        (v.lang || "").toLowerCase().startsWith(navigatorBase),
+        (v.lang || "").toLowerCase().startsWith(navigatorBase)
       );
       if (navMatch) return navMatch;
     }
@@ -68,8 +68,8 @@ export function createSpeaker({ bus, voicesProvider, settingsProvider } = {}) {
       Object.entries(options).filter(
         ([key, value]) =>
           value !== undefined &&
-          ["rate", "speed", "pitch", "volume"].includes(key),
-      ),
+          ["rate", "speed", "pitch", "volume"].includes(key)
+      )
     );
     const s = { ...settings, ...given };
     if (options.interrupt !== false) speechSynthesis.cancel();
@@ -126,7 +126,7 @@ export function createSpeaker({ bus, voicesProvider, settingsProvider } = {}) {
     if (!obj) return;
     if (typeof obj === "string") {
       return speakAsync(obj, options).catch((e) =>
-        console.warn("speak failed", e),
+        console.warn("speak failed", e)
       );
     }
     const { text, rate = 1, button, pitch, volume } = obj;
@@ -149,42 +149,13 @@ export function createSpeaker({ bus, voicesProvider, settingsProvider } = {}) {
   }
 
   async function warmUp() {
+    // Do not speak anything here: some engines ignore volume and read the text aloud.
     try {
       try {
         speechSynthesis.cancel();
       } catch (_) {}
       speechSynthesis.resume();
     } catch (_) {}
-    const settings =
-      (typeof getSettings === "function" ? getSettings() : {}) || {};
-    const utter = new SpeechSynthesisUtterance(".");
-    const chosen = _selectVoice(settings);
-    if (chosen) {
-      try {
-        utter.voice = chosen;
-        utter.lang = chosen.lang || settings.languageCode || utter.lang || "";
-      } catch (_) {
-        if (settings.languageCode) utter.lang = settings.languageCode;
-      }
-    } else if (settings.languageCode) {
-      utter.lang = settings.languageCode;
-    }
-    utter.rate = 1.2;
-    utter.pitch = 1;
-    utter.volume = 0.01;
-    await new Promise((resolve) => {
-      let settled = false;
-      const finish = () => {
-        if (settled) return;
-        settled = true;
-        clearTimeout(t);
-        resolve();
-      };
-      const t = setTimeout(finish, 800);
-      utter.onend = finish;
-      utter.onerror = finish;
-      speechSynthesis.speak(utter);
-    });
   }
 
   const pause = () => {
