@@ -11,8 +11,8 @@ export function createVoices({ bus }) {
       new Set(
         voices
           .map((v) => (v.lang || "").split(/[-_]/)[0].toUpperCase())
-          .filter(Boolean),
-      ),
+          .filter(Boolean)
+      )
     ).sort();
     if (!availableLanguages.includes("ALL")) availableLanguages.push("ALL");
   }
@@ -33,14 +33,9 @@ export function createVoices({ bus }) {
 
   async function load() {
     collect();
-    if (!voices.length) {
-      try {
-        speechSynthesis.speak(new SpeechSynthesisUtterance(""));
-        await new Promise((r) => setTimeout(r, 250));
-        collect();
-      } catch (err) {
-        console.warn("Voices.load fallback failed", err);
-      }
+    for (let i = 0; i < 10 && !voices.length; i++) {
+      await new Promise((r) => setTimeout(r, 200));
+      collect();
     }
     publish(EventTypes.VOICES_LOADED);
   }
