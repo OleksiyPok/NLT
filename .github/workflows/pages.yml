@@ -19,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+      - name: Install ImageMagick (icons)
+        run: sudo apt-get update && sudo apt-get install -y imagemagick
       - name: Build site (installable PWA at /)
         run: bash .github/pwa/build.sh _site
       - uses: actions/configure-pages@v5

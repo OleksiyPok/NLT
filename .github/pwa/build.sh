@@ -50,16 +50,16 @@ fi
 # An opaque icon with the solid colour MASKABLE_BG around the tile; Android uses it for the launcher
 # icon (the colour of the plate) and, on Android 12+, for the splash screen.
 MASKABLE_ENTRY=""
+MASKABLE_SCALE="${MASKABLE_SCALE:-85}"
 if [ -n "${MASKABLE_BG:-}" ]; then
   if command -v convert >/dev/null 2>&1; then IM=convert; elif command -v magick >/dev/null 2>&1; then IM=magick; else IM=""; fi
   if [ -n "$IM" ]; then
-    $IM -size 512x512 "xc:$MASKABLE_BG" \( "$ICON_SRC" -resize 85% \) -gravity center -compose over -composite -alpha off "$APP/assets/pwa/icon-maskable-512.png"
+    $IM -size 512x512 "xc:$MASKABLE_BG" \( "$ICON_SRC" -resize "${MASKABLE_SCALE}%" \) -gravity center -compose over -composite -alpha off "$APP/assets/pwa/icon-maskable-512.png"
   else
     cp "$ICON_SRC" "$APP/assets/pwa/icon-maskable-512.png"
   fi
   MASKABLE_ENTRY=',
     { "src": "assets/pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }'
-  echo "Maskable icon: $MASKABLE_BG"
 fi
 
 # Manifest (paths are relative to the manifest -> scope becomes /<repo>/)
@@ -125,5 +125,3 @@ INJECT='<link rel="manifest" href="manifest.webmanifest" /><meta name="theme-col
 HTML="$(cat "$APP/index.html")"
 printf '%s\n' "${HTML/<\/head>/${INJECT}</head>}" > "$APP/index.html"
 grep -q 'manifest.webmanifest' "$APP/index.html" || { echo "Injection into index.html failed" >&2; exit 1; }
-
-echo "Built $APP_NAME ($APP_ID) -> $OUT  [version $VERSION]"
