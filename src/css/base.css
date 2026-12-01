@@ -26,7 +26,7 @@ body {
   flex-direction: column;
   width: 100%;
   max-width: 100%;
-  padding: 12px;
+  padding: env(safe-area-inset-top, 0px) 12px env(safe-area-inset-bottom, 0px);
   overflow-x: hidden;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   background: var(--background-color);
@@ -53,6 +53,7 @@ body {
   max-width: var(--max-content-width);
   margin: 0 auto;
   width: 100%;
+  padding: 12px 0;
 }
 h2,
 h5,
@@ -159,8 +160,6 @@ button:disabled {
     var(--logo-filter, brightness(1));
 }
 
-/* Own checkbox in every theme: the native one is always bright white and ignores the theme.
-   Empty: theme background, strong border. Checked: accent fill with a light tick. */
 input[type="checkbox"] {
   appearance: none;
   -webkit-appearance: none;
