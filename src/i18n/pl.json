@@ -33,6 +33,10 @@
     "settingsTitle": "Ustawienia",
     "helpBtnTitle": "Informacje",
     "closeBtnTitle": "Zamknij",
+    "menuBtnTitle": "Menu",
+    "aboutLabel": "O programie",
+    "aboutAuthorLabel": "Autor",
+    "aboutDescription": "To kompaktowa, jednostronicowa aplikacja przeznaczona do nauki liczb w językach obcych.",
     "helpUnavailable": "Strona pomocy jest niedostępna.",
     "helpLanguageLabel": "Język",
     "helpLanguageApp": "Jak w aplikacji"

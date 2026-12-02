@@ -33,6 +33,10 @@
     "settingsTitle": "Impostazioni",
     "helpBtnTitle": "Informazioni",
     "closeBtnTitle": "Chiudi",
+    "menuBtnTitle": "Menu",
+    "aboutLabel": "Informazioni",
+    "aboutAuthorLabel": "Autore",
+    "aboutDescription": "Questa è un'applicazione compatta a pagina singola, progettata per imparare i numeri nelle lingue straniere.",
     "helpUnavailable": "La pagina della guida non è disponibile.",
     "helpLanguageLabel": "Lingua",
     "helpLanguageApp": "Come nell’app"

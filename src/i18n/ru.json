@@ -33,6 +33,10 @@
     "settingsTitle": "Настройки",
     "helpBtnTitle": "Информация",
     "closeBtnTitle": "Закрыть",
+    "menuBtnTitle": "Меню",
+    "aboutLabel": "О программе",
+    "aboutAuthorLabel": "Автор",
+    "aboutDescription": "Это компактное одностраничное приложение, предназначенное для изучения чисел на иностранных языках.",
     "helpUnavailable": "Страница справки недоступна.",
     "helpLanguageLabel": "Язык",
     "helpLanguageApp": "Как в приложении"

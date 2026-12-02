@@ -33,6 +33,10 @@
     "settingsTitle": "Paramètres",
     "helpBtnTitle": "Informations",
     "closeBtnTitle": "Fermer",
+    "menuBtnTitle": "Menu",
+    "aboutLabel": "À propos",
+    "aboutAuthorLabel": "Auteur",
+    "aboutDescription": "Il s'agit d'une application compacte d'une seule page, conçue pour apprendre les nombres dans des langues étrangères.",
     "helpUnavailable": "La page d'aide n'est pas disponible.",
     "helpLanguageLabel": "Langue",
     "helpLanguageApp": "Comme l’application"

@@ -33,6 +33,10 @@
     "settingsTitle": "Settings",
     "helpBtnTitle": "Information",
     "closeBtnTitle": "Close",
+    "menuBtnTitle": "Menu",
+    "aboutLabel": "About",
+    "aboutAuthorLabel": "Author",
+    "aboutDescription": "This is a compact, one-page application designed for learning numbers in foreign languages.",
     "helpUnavailable": "The help page is not available.",
     "helpLanguageLabel": "Language",
     "helpLanguageApp": "Use app language"

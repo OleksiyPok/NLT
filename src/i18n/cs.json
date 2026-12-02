@@ -33,6 +33,10 @@
     "settingsTitle": "Nastavení",
     "helpBtnTitle": "Informace",
     "closeBtnTitle": "Zavřít",
+    "menuBtnTitle": "Nabídka",
+    "aboutLabel": "O programu",
+    "aboutAuthorLabel": "Autor",
+    "aboutDescription": "Toto je kompaktní jednostránková aplikace určená k učení čísel v cizích jazycích.",
     "helpUnavailable": "Stránka nápovědy není k dispozici.",
     "helpLanguageLabel": "Jazyk",
     "helpLanguageApp": "Jako v aplikaci"

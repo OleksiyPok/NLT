@@ -33,6 +33,10 @@
     "settingsTitle": "Налаштування",
     "helpBtnTitle": "Інформація",
     "closeBtnTitle": "Закрити",
+    "menuBtnTitle": "Меню",
+    "aboutLabel": "Про програму",
+    "aboutAuthorLabel": "Автор",
+    "aboutDescription": "Це компактний односторінковий додаток, призначений для вивчення чисел іноземними мовами.",
     "helpUnavailable": "Сторінка довідки недоступна.",
     "helpLanguageLabel": "Мова",
     "helpLanguageApp": "Як у застосунку"

@@ -33,6 +33,10 @@
     "settingsTitle": "Ayarlar",
     "helpBtnTitle": "Bilgi",
     "closeBtnTitle": "Kapat",
+    "menuBtnTitle": "Menü",
+    "aboutLabel": "Hakkında",
+    "aboutAuthorLabel": "Yazar",
+    "aboutDescription": "Bu, yabancı dillerde sayıları öğrenmek için tasarlanmış, tek sayfalık kompakt bir uygulamadır.",
     "helpUnavailable": "Yardım sayfası kullanılamıyor.",
     "helpLanguageLabel": "Dil",
     "helpLanguageApp": "Uygulama dili"

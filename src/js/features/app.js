@@ -60,7 +60,7 @@ export function createApp({
   function handleKeyControls(event) {
     const tag = document.activeElement?.tagName || "";
     const isTyping = ["INPUT", "TEXTAREA", "SELECT", "BUTTON"].includes(tag);
-    const anyWindowOpen = ui.isAppHelpModalOpen() || ui.isSettingsModalOpen();
+    const anyWindowOpen = ui.isAppHelpModalOpen() || ui.isSettingsModalOpen() || ui.isAboutModalOpen();
 
     if (event.key === "F1" || event.code === "F1" || event.keyCode === 112) {
       event.preventDefault();
@@ -74,6 +74,16 @@ export function createApp({
       event.keyCode === 27
     ) {
       event.preventDefault();
+
+      if (ui.isMenuOpen()) {
+        ui.closeMenu();
+        return;
+      }
+
+      if (ui.isAboutModalOpen()) {
+        bus.emit(EventTypes.UI_ABOUT_MODAL_CLOSE);
+        return;
+      }
 
       if (ui.isAppHelpModalOpen()) {
         bus.emit(EventTypes.UI_HELP_MODAL_CLOSE);

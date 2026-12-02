@@ -33,6 +33,10 @@
     "settingsTitle": "الإعدادات",
     "helpBtnTitle": "معلومات",
     "closeBtnTitle": "إغلاق",
+    "menuBtnTitle": "القائمة",
+    "aboutLabel": "حول البرنامج",
+    "aboutAuthorLabel": "المؤلف",
+    "aboutDescription": "هذا تطبيق مدمج من صفحة واحدة مخصص لتعلّم الأرقام بلغات أجنبية.",
     "helpUnavailable": "صفحة المساعدة غير متاحة.",
     "helpLanguageLabel": "اللغة",
     "helpLanguageApp": "كما في التطبيق"

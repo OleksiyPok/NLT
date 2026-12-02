@@ -1,0 +1,138 @@
+/* ---------- Menu (three dots) in the top right corner and the "About" window ---------- */
+.titles-container {
+  position: relative;
+}
+/* The title does not run under the menu button */
+.titles-container .title-text {
+  padding-right: 44px;
+}
+.menu-app-btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  color: var(--text-color);
+  background: var(--background-color);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.3s ease;
+}
+.menu-app-btn svg {
+  display: block;
+  width: 26px;
+  height: 26px;
+}
+.menu-app-btn:active,
+.menu-app-btn[aria-expanded="true"] {
+  background: var(--surface-hover);
+}
+@media (hover: hover) {
+  .menu-app-btn:hover {
+    background: var(--surface-hover);
+  }
+}
+
+.app-menu {
+  position: absolute;
+  top: 40px;
+  right: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+  min-width: 160px;
+  max-width: calc(100vw - 24px);
+  padding: 4px;
+  background: var(--background-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 6px 18px var(--shadow-medium);
+}
+.app-menu.hidden {
+  display: none;
+}
+.app-menu-item {
+  display: flex;
+  align-items: center;
+  /* base.css limits every button to 120px */
+  width: auto;
+  max-width: none;
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--text-color);
+  text-align: left;
+  white-space: nowrap;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.app-menu-item:active,
+.app-menu-item:focus-visible {
+  background: var(--surface-hover);
+}
+@media (hover: hover) {
+  .app-menu-item:hover {
+    background: var(--surface-hover);
+  }
+}
+
+/* "About" window: small, in the middle, on every screen width */
+#aboutAppModal.app-modal {
+  align-items: center;
+}
+#aboutAppModal .app-modal-content {
+  display: flex;
+  flex-direction: column;
+  width: min(420px, 92vw);
+  height: auto;
+  max-width: 92vw;
+  max-height: 90vh;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.about-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 20px 24px;
+  text-align: center;
+}
+.about-icon {
+  width: 64px;
+  height: 64px;
+  filter: drop-shadow(1px 1px 2px var(--shadow-light)) var(--logo-filter, brightness(1));
+}
+.about-name {
+  margin-top: 10px;
+  font-size: 20px;
+  font-weight: 700;
+}
+.about-version {
+  font-size: 13px;
+  font-style: italic;
+}
+.about-description {
+  margin: 16px 0 12px;
+  line-height: 1.45;
+}
+.about-author {
+  margin: 4px 0;
+}
+.about-link {
+  color: var(--text-color);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

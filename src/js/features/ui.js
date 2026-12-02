@@ -9,11 +9,15 @@ import { cacheElements, createUiContext } from "./ui-elements.js";
 import { createUiSelects } from "./ui-selects.js";
 import { createModalHistory, createModals } from "./modals.js";
 import { createTheme } from "./theme.js";
+import { createAppMenu } from "./app-menu.js";
 
 export function createUI({ bus, utils, langLoader }) {
   const ctx = createUiContext({ bus, utils, langLoader });
   // The texts changed: the title of the mode button follows them
-  ctx.onLabelsUpdated = (texts) => theme.updateLabels(texts);
+  ctx.onLabelsUpdated = (texts) => {
+    theme.updateLabels(texts);
+    appMenu.updateTexts(texts);
+  };
   // A control changed: its copies follow
   ctx.onRefresh = () => mirrors.sync();
   const { elements, view } = ctx;
@@ -21,6 +25,7 @@ export function createUI({ bus, utils, langLoader }) {
   const mirrors = createUiMirrors();
   const theme = createTheme(ctx);
   const help = createHelp(ctx);
+  const appMenu = createAppMenu({ bus, getTexts: (lang) => langLoader.getTexts(lang) });
   const labels = createUiLabels(ctx);
   const numbers = createUiNumbers(ctx, labels);
   const selects = createUiSelects(ctx, theme);
@@ -31,8 +36,10 @@ export function createUI({ bus, utils, langLoader }) {
   const { isSettingsModalOpen, openSettingsModal, closeSettingsModal } =
     settingsWindow;
   const modalHistory = createModalHistory({
-    isAnyOpen: () => isAppHelpModalOpen() || isSettingsModalOpen(),
+    isAnyOpen: () =>
+      isAppHelpModalOpen() || isSettingsModalOpen() || appMenu.isAboutOpen(),
     closeAll: () => {
+      appMenu.closeAbout();
       closeHelpModal();
       closeLiveLists();
       closeSettingsModal();
@@ -98,6 +105,7 @@ export function createUI({ bus, utils, langLoader }) {
   }
 
   function attachEventHandlers() {
+    appMenu.init();
     const E = elements;
     mirrors.attach();
 
@@ -210,6 +218,14 @@ export function createUI({ bus, utils, langLoader }) {
       closeSettingsModal();
       modalHistory.closed();
     });
+    bus.on(EventTypes.UI_ABOUT_MODAL_OPEN, () => {
+      appMenu.openAbout();
+      modalHistory.opened();
+    });
+    bus.on(EventTypes.UI_ABOUT_MODAL_CLOSE, () => {
+      appMenu.closeAbout();
+      modalHistory.closed();
+    });
     bus.on(EventTypes.UI_BACKGROUND_SHOW, showBackgroundOverlay);
     bus.on(EventTypes.UI_BACKGROUND_HIDE, hideBackgroundOverlay);
     bus.on(EventTypes.UI_ACTIVE_NUMBER_SHOW, ({ value, delayMs }) =>
@@ -286,6 +302,9 @@ export function createUI({ bus, utils, langLoader }) {
     highlightSelection,
     isAppHelpModalOpen,
     isSettingsModalOpen,
+    isAboutModalOpen: appMenu.isAboutOpen,
+    isMenuOpen: appMenu.isMenuOpen,
+    closeMenu: appMenu.closeMenu,
     elements,
   };
 }

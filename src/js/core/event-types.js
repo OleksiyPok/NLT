@@ -28,6 +28,8 @@ export const EventTypes = Object.freeze({
   UI_HELP_MODAL_CLOSE: "ui:helpModal:close",
   UI_SETTINGS_MODAL_OPEN: "ui:settingsModal:open",
   UI_SETTINGS_MODAL_CLOSE: "ui:settingsModal:close",
+  UI_ABOUT_MODAL_OPEN: "ui:aboutModal:open",
+  UI_ABOUT_MODAL_CLOSE: "ui:aboutModal:close",
 
   SETTINGS_CHANGED: "settings:changed",
   SETTINGS_UPDATE: "settings:update",

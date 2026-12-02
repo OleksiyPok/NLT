@@ -33,6 +33,10 @@
     "settingsTitle": "Instellingen",
     "helpBtnTitle": "Informatie",
     "closeBtnTitle": "Sluiten",
+    "menuBtnTitle": "Menu",
+    "aboutLabel": "Over",
+    "aboutAuthorLabel": "Auteur",
+    "aboutDescription": "Dit is een compacte, eendelige applicatie ontworpen om getallen in vreemde talen te leren.",
     "helpUnavailable": "De helppagina is niet beschikbaar.",
     "helpLanguageLabel": "Taal",
     "helpLanguageApp": "Als app-taal"
